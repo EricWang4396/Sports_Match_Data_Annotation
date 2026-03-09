@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>篮球技术统计系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5; 
+            color: #333; 
+            line-height: 1.6;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 10px; 
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 10px; font-size: 1.5em; }
+        .panel { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .hidden { display: none !important; }
+    </style>
+    <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+    <div class="container">
+        <h1>篮球技术统计系统</h1>
+        
+        <!-- 设置界面 -->
+        <div id="setup-panel" class="panel">
+            <h2>比赛设置</h2>
+            <div class="teams-setup">
+                <div class="team-setup">
+                    <h3>主队</h3>
+                    <input type="text" id="home-team-name" placeholder="主队名称" value="主队">
+                    <div class="players-input">
+                        <label>球员号码（用逗号分隔）：</label>
+                        <input type="text" id="home-players" placeholder="1,2,3,4,5,6,7,8,9,10,11,12">
+                    </div>
+                </div>
+                <div class="team-setup">
+                    <h3>客队</h3>
+                    <input type="text" id="away-team-name" placeholder="客队名称" value="客队">
+                    <div class="players-input">
+                        <label>球员号码（用逗号分隔）：</label>
+                        <input type="text" id="away-players" placeholder="1,2,3,4,5,6,7,8,9,10,11,12">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 视频选择 -->
+            <div class="video-setup">
+                <h3>视频文件</h3>
+                <input type="file" id="video-file" accept="video/*">
+                <p class="hint">选择本地视频文件（支持20G大文件）</p>
+                
+                <!-- 视频信息 -->
+                <div id="video-info-display" class="video-info-display hidden">
+                    <p><strong>文件名:</strong> <span id="video-name"></span></p>
+                    <p><strong>文件大小:</strong> <span id="video-size"></span></p>
+                    <p><strong>状态:</strong> <span id="video-status-text">等待加载...</span></p>
+                    <div class="progress-bar-container hidden" id="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="start-btn" class="btn-primary" disabled>开始记录</button>
+        </div>
+
+        <!-- 主记录界面 -->
+        <div id="main-panel" class="panel hidden">
+            <!-- 顶部：比分、节次和时间 -->
+            <div class="top-bar">
+                <div class="scoreboard-compact">
+                    <span id="display-home-name">主队</span>
+                    <span id="home-score" class="score">0</span>
+                    <span class="vs">:</span>
+                    <span id="away-score" class="score">0</span>
+                    <span id="display-away-name">客队</span>
+                </div>
+                <div class="quarter-selector">
+                    <span>节次:</span>
+                    <button class="quarter-btn active" data-quarter="1">1</button>
+                    <button class="quarter-btn" data-quarter="2">2</button>
+                    <button class="quarter-btn" data-quarter="3">3</button>
+                    <button class="quarter-btn" data-quarter="4">4</button>
+                    <button class="quarter-btn" data-quarter="OT">OT</button>
+                </div>
+                <div class="time-display-bar">
+                    时间: <span id="video-current-time">00:00</span>
+                </div>
+                <button id="view-events-btn" class="view-events-btn" title="查看事件记录">
+                    📋 事件
+                </button>
+                <button id="theme-toggle" class="theme-toggle" title="切换夜间模式">
+                    🌙
+                </button>
+            </div>
+
+            <!-- 中间：五栏布局（固定宽度，视频不动） -->
+            <div class="main-layout">
+                <!-- 最左侧：主队事件按钮（固定显示，默认禁用） -->
+                <div class="event-side-panel" id="home-event-panel">
+                    <div class="selected-info">
+                        <span id="home-selected-player">选择球员</span>
+                        <button class="btn-small cancel-btn" data-team="home" disabled>取消</button>
+                    </div>
+                    <div class="event-buttons-vertical">
+                        <button class="event-btn score" data-event="score-1" data-team="home" disabled>+1</button>
+                        <button class="event-btn score" data-event="score-2" data-team="home" disabled>+2</button>
+                        <button class="event-btn score" data-event="score-3" data-team="home" disabled>+3</button>
+                        <button class="event-btn rebound" data-event="reb-off" data-team="home" disabled>前板</button>
+                        <button class="event-btn rebound" data-event="reb-def" data-team="home" disabled>后板</button>
+                        <button class="event-btn other" data-event="assist" data-team="home" disabled>助攻</button>
+                        <button class="event-btn other" data-event="steal" data-team="home" disabled>抢断</button>
+                        <button class="event-btn other" data-event="block" data-team="home" disabled>盖帽</button>
+                        <button class="event-btn turnover" data-event="turnover" data-team="home" disabled>失误</button>
+                        <button class="event-btn foul" data-event="foul" data-team="home" disabled>犯规</button>
+                    </div>
+                    <div class="foul-counter" id="home-foul-counter">
+                        犯规: <span>0</span>
+                    </div>
+                </div>
+
+                <!-- 左中：主队球员 -->
+                <div class="side-panel team-panel">
+                    <h3 id="recording-home-name">主队</h3>
+                    <div class="player-grid" id="home-player-selector"></div>
+                </div>
+
+                <!-- 中间：视频（固定位置） -->
+                <div class="center-panel">
+                    <div class="video-controls">
+                        <div class="video-seek-controls">
+                            <button id="seek-backward" class="seek-btn" title="后退1秒 (←)">⏪ 1s</button>
+                            <button id="seek-forward" class="seek-btn" title="前进1秒 (→)">1s ⏩</button>
+                        </div>
+                        <div class="video-speed-controls">
+                            <span>倍速:</span>
+                            <button class="speed-btn" data-speed="1.0">1.0x</button>
+                            <button class="speed-btn active" data-speed="1.2">1.2x</button>
+                            <button class="speed-btn" data-speed="1.5">1.5x</button>
+                            <button class="speed-btn" data-speed="1.8">1.8x</button>
+                            <button class="speed-btn" data-speed="2.0">2.0x</button>
+                        </div>
+                    </div>
+                    <div class="video-wrapper">
+                        <video id="video-player" controls>
+                            <source src="" type="video/mp4">
+                            您的浏览器不支持视频播放
+                        </video>
+                    </div>
+                </div>
+
+                <!-- 右中：客队球员 -->
+                <div class="side-panel team-panel">
+                    <h3 id="recording-away-name">客队</h3>
+                    <div class="player-grid" id="away-player-selector"></div>
+                </div>
+
+                <!-- 最右侧：客队事件按钮（固定显示，默认禁用） -->
+                <div class="event-side-panel" id="away-event-panel">
+                    <div class="selected-info">
+                        <span id="away-selected-player">选择球员</span>
+                        <button class="btn-small cancel-btn" data-team="away" disabled>取消</button>
+                    </div>
+                    <div class="event-buttons-vertical">
+                        <button class="event-btn score" data-event="score-1" data-team="away" disabled>+1</button>
+                        <button class="event-btn score" data-event="score-2" data-team="away" disabled>+2</button>
+                        <button class="event-btn score" data-event="score-3" data-team="away" disabled>+3</button>
+                        <button class="event-btn rebound" data-event="reb-off" data-team="away" disabled>前板</button>
+                        <button class="event-btn rebound" data-event="reb-def" data-team="away" disabled>后板</button>
+                        <button class="event-btn other" data-event="assist" data-team="away" disabled>助攻</button>
+                        <button class="event-btn other" data-event="steal" data-team="away" disabled>抢断</button>
+                        <button class="event-btn other" data-event="block" data-team="away" disabled>盖帽</button>
+                        <button class="event-btn turnover" data-event="turnover" data-team="away" disabled>失误</button>
+                        <button class="event-btn foul" data-event="foul" data-team="away" disabled>犯规</button>
+                    </div>
+                    <div class="foul-counter" id="away-foul-counter">
+                        犯规: <span>0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部：操作按钮 -->
+            <div class="bottom-bar">
+                <div class="bottom-actions">
+                    <button id="save-btn" class="btn-secondary">保存</button>
+                    <button id="export-btn" class="btn-primary">导出JSON</button>
+                    <button id="reset-btn" class="btn-danger">重置</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 事件记录弹窗 -->
+    <div id="events-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>事件记录</h3>
+                <button id="close-modal" class="btn-small">关闭</button>
+            </div>
+            <div id="events-list-full" class="events-list-full"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
