@@ -1,147 +1,133 @@
-# 篮球技术统计系统
+# 篮球技术统计系统 🏀
 
 一个基于Web的篮球比赛技术统计工具，支持视频同步、实时记录球员数据。
 
-## 功能特点
+![版本](https://img.shields.io/badge/version-v2026.03.09-blue)
+![状态](https://img.shields.io/badge/status-稳定-green)
 
-- 📹 **视频同步播放** - 本地视频播放，时间戳自动同步
-- 🏀 **球员数据记录** - 得分、篮板、助攻、抢断、盖帽、失误
-- 📊 **实时比分显示** - 主队vs客队实时比分
+## ✨ 功能特点
+
+- 📹 **视频同步播放** - 本地视频播放，时间戳自动同步，支持20G大文件
+- 🎮 **视频控制** - 前进/后退1秒，倍速1.0x-2.0x，键盘快捷键
+- 🏀 **球员数据记录** - 得分、篮板、助攻、抢断、盖帽、失误、犯规
+- 📊 **实时比分显示** - 主队vs客队实时比分，节次管理
+- 🔔 **犯规提醒** - 球员满5次犯规自动提示
 - 📁 **JSON导出** - 导出完整技术统计数据
-- 💻 **响应式布局** - 适配各种屏幕尺寸
+- 💾 **自动保存** - 每5分钟自动保存，页面关闭前自动保存
+- 🌙 **夜间模式** - 护眼深色主题
+- 📱 **响应式布局** - 适配各种屏幕尺寸
 
-## 快速开始
+## 🚀 快速开始
 
 ### 本地使用
 
-1. 克隆或下载本项目
-2. 进入项目目录
-3. 启动本地服务器：
+1. 进入项目目录
+2. 双击 `start-local-server.bat` 或直接运行：
    ```bash
    python -m http.server 8080
    ```
-4. 浏览器访问 `http://localhost:8080`
+3. 浏览器访问 http://localhost:8080
 
-### 部署到腾讯云服务器
+### 服务器部署
 
-#### 方法一：使用部署脚本（推荐）
+查看 [DEPLOY_TENCENT_CLOUD.md](DEPLOY_TENCENT_CLOUD.md) 获取详细部署教程。
 
-**Windows用户：**
-1. 编辑 `deploy.ps1`，将 `"你的服务器IP"` 改为你的腾讯云服务器IP
-2. 右键PowerShell，选择"以管理员身份运行"
-3. 进入项目目录，运行：
-   ```powershell
-   .\deploy.ps1
-   ```
+快速部署：
+```bash
+# 在服务器上执行
+bash server-setup.sh
+```
 
-**Mac/Linux用户：**
-1. 编辑 `deploy.sh`，将 `"你的服务器IP"` 改为你的腾讯云服务器IP
-2. 运行：
-   ```bash
-   bash deploy.sh
-   ```
-
-#### 方法二：手动部署
-
-1. **打包上传**
-   ```bash
-   zip -r basketball_stats.zip basketball_status/
-   scp basketball_stats.zip root@你的服务器IP:/tmp/
-   ```
-
-2. **服务器配置**
-   ```bash
-   ssh root@你的服务器IP
-   
-   # 安装Nginx
-   apt update
-   apt install nginx unzip -y
-   
-   # 部署文件
-   cd /tmp
-   unzip basketball_stats.zip
-   mv basketball_status /var/www/html
-   
-   # 启动Nginx
-   systemctl start nginx
-   systemctl enable nginx
-   ```
-
-3. **访问**
-   - 浏览器访问 `http://你的服务器IP`
-
-## 使用说明
+## 📖 使用说明
 
 ### 1. 比赛设置
 - 输入主队和客队名称
-- 输入球员号码（用逗号分隔，如：1,2,3,4,5,6,7,8,9,10,11,12）
-- 选择本地视频文件（支持20G大文件）
+- 输入球员号码（用逗号分隔）
+- 选择本地视频文件
 - 点击"开始记录"
 
 ### 2. 记录事件
 - 点击球员号码选择球员
-- 点击对应的事件按钮（+1, +2, +3, 前板, 后板, 助攻, 抢断, 盖帽, 失误）
-- 事件自动带上视频当前时间戳
+- 点击对应的事件按钮记录
+- 事件自动带上视频当前时间戳和节次
 - 可以连续记录同一球员的多个事件
 
-### 3. 导出数据
-- 比赛结束后点击"导出JSON"
-- 下载包含完整技术统计的文件
+### 3. 视频控制
+- **⏪ 1s** / **←键**：后退1秒
+- **1s ⏩** / **→键**：前进1秒
+- **空格键**：播放/暂停
+- **倍速按钮**：切换播放速度
 
-## 腾讯云配置注意事项
+### 4. 查看事件
+- 点击顶部"📋 事件"按钮查看所有记录
+- 支持修改和删除事件
 
-### 1. 安全组设置
-确保腾讯云安全组放行了以下端口：
-- **80端口** - HTTP访问（必须）
-- **443端口** - HTTPS访问（可选）
-- **22端口** - SSH连接（部署时需要）
+### 5. 导出数据
+- 点击"导出JSON"下载完整统计数据
 
-设置路径：腾讯云控制台 -> 云服务器 -> 安全组 -> 入站规则
+## 🔄 版本管理
 
-### 2. 服务器防火墙
-```bash
-# 查看防火墙状态
-ufw status
+本项目使用本地版本管理系统：
 
-# 放行80端口
-ufw allow 80
+### 保存新版本
+双击 `save-version.bat`，自动生成版本备份
 
-# 或者关闭防火墙（测试环境）
-ufw disable
-```
+### 恢复旧版本
+双击 `restore-version.bat`，选择要恢复的版本
 
-### 3. 域名配置（可选）
-如果有域名，可以在腾讯云DNS解析中添加A记录，指向服务器IP。
+### 查看版本历史
+查看 [VERSION_HISTORY.md](VERSION_HISTORY.md)
 
-## 项目结构
+## 📂 项目结构
 
 ```
 basketball_status/
-├── index.html          # 主页面
-├── style.css           # 样式文件
-├── app.js              # 核心逻辑
-├── deploy.sh           # Linux/Mac部署脚本
-├── deploy.ps1          # Windows部署脚本
-└── README.md           # 说明文档
+├── index.html              # 主页面
+├── style.css               # 样式文件
+├── app.js                  # 核心逻辑
+├── save-version.bat        # 保存版本脚本
+├── restore-version.bat     # 恢复版本脚本
+├── start-local-server.bat  # 启动本地服务器
+├── server-setup.sh         # 服务器部署脚本
+├── DEPLOY_TENCENT_CLOUD.md # 部署教程
+├── VERSION_HISTORY.md      # 版本历史
+└── README.md               # 本文件
 ```
 
-## 技术栈
+## 🛠️ 技术栈
 
 - **前端**：HTML5, CSS3, JavaScript (ES6+)
 - **视频播放**：HTML5 Video API
-- **部署**：Nginx
+- **部署**：Nginx / Python HTTP Server
+- **版本管理**：本地脚本管理
 
-## 浏览器支持
+## 🌐 浏览器支持
 
 - Chrome 80+
 - Firefox 75+
 - Safari 13+
 - Edge 80+
 
-## 许可证
+## 📝 注意事项
+
+1. **视频文件**：大视频文件（20G+）可以正常加载，不需要上传到服务器
+2. **数据存储**：比赛数据保存在浏览器localStorage中，建议定期导出JSON备份
+3. **自动保存**：系统每5分钟自动保存，页面关闭前也会自动保存
+4. **版本管理**：修改代码前建议先运行 `save-version.bat` 备份当前版本
+
+## 🤝 贡献
+
+欢迎提交Issue和Pull Request！
+
+## 📄 许可证
 
 MIT License
 
-## 联系方式
+## 👨‍💻 作者
 
-如有问题或建议，欢迎反馈！
+Eric Wang
+
+---
+
+**当前版本**: v2026.03.09  
+**最后更新**: 2026-03-09
