@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多体育项目标注平台</title>
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+    <!-- 开始页面 - 项目选择 -->
+    <div id="landing-page" class="landing-page">
+        <div class="landing-content">
+            <h1>🏆 体育视频标注平台</h1>
+            <p class="subtitle">专业级多体育项目技术统计与视频标注工具</p>
+            
+            <div class="sport-selection">
+                <h2>选择体育项目</h2>
+                <div class="sport-grid" id="sport-grid">
+                    <!-- 动态生成项目卡片 -->
+                </div>
+            </div>
+            
+            <div class="recent-projects">
+                <h2>最近的项目</h2>
+                <div id="recent-list" class="recent-list">
+                    <p class="no-data">暂无最近项目</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主应用界面 -->
+    <div id="app-container" class="app-container" style="display: none;">
+        <!-- 顶部导航栏 -->
+        <header class="app-header">
+            <div class="header-left">
+                <button id="back-btn" class="btn-back">← 返回首页</button>
+                <span id="current-sport-name" class="sport-name">篮球</span>
+            </div>
+            <div class="header-center">
+                <h1 id="app-title">技术统计系统</h1>
+            </div>
+            <div class="header-right">
+                <button id="theme-toggle" class="btn-theme">🌙</button>
+                <button id="export-btn" class="btn-export">导出数据</button>
+                <button id="stats-btn" class="btn-stats">统计图表</button>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 标注区域：两侧操作栏 + 中间播放器 -->
+            <div class="annotation-layout">
+                <!-- 左侧：A队球员 + 事件 -->
+                <div class="side-panel left-panel">
+                    <div class="team-section">
+                        <div class="team-header">
+                            <h3>A队</h3>
+                            <div class="score" id="score-a">0</div>
+                        </div>
+                        <div class="period-selector">
+                            <span>当前<span id="period-name">节</span>:</span>
+                            <select id="period-select">
+                                <option value="1">第1<span class="period-text">节</span></option>
+                                <option value="2">第2<span class="period-text">节</span></option>
+                                <option value="3">第3<span class="period-text">节</span></option>
+                                <option value="4">第4<span class="period-text">节</span></option>
+                            </select>
+                        </div>
+                        <div class="foul-counter" id="foul-counter-a" style="display: none;">
+                            <span>全队犯规: <span id="fouls-a">0</span></span>
+                        </div>
+                        <div class="player-grid" id="team-a-players">
+                            <!-- 动态生成球员按钮 -->
+                        </div>
+                        <button class="btn-manage-players" onclick="platform.showPlayerModal('A')">管理球员</button>
+                    </div>
+                    <div class="events-section">
+                        <h4>A队事件</h4>
+                        <div class="event-groups" id="team-a-event-groups">
+                            <!-- 动态生成事件按钮 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 中间：视频播放器（固定16:9） -->
+                <div class="center-panel">
+                    <div class="video-wrapper">
+                        <video id="video-player" controls>
+                            <source src="" type="video/mp4">
+                            您的浏览器不支持视频播放
+                        </video>
+                        <div class="video-placeholder" id="video-placeholder">
+                            <p>点击选择视频文件</p>
+                            <input type="file" id="video-input" accept="video/*">
+                        </div>
+                    </div>
+                    <div class="video-controls-bar">
+                        <button id="backward-1s" title="后退1秒 (←)">⏪ 1秒</button>
+                        <button id="play-pause" title="播放/暂停 (空格)">▶️</button>
+                        <button id="forward-1s" title="前进1秒 (→)">1秒 ⏩</button>
+                        <div class="speed-control">
+                            <label>倍速:</label>
+                            <select id="playback-speed">
+                                <option value="0.5">0.5x</option>
+                                <option value="1.0" selected>1.0x</option>
+                                <option value="1.2">1.2x</option>
+                                <option value="1.5">1.5x</option>
+                                <option value="1.8">1.8x</option>
+                                <option value="2.0">2.0x</option>
+                            </select>
+                        </div>
+                        <span class="timeline-info">
+                            <span id="current-time">00:00</span> / <span id="duration">00:00</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 右侧：B队球员 + 事件 -->
+                <div class="side-panel right-panel">
+                    <div class="team-section">
+                        <div class="team-header">
+                            <h3>B队</h3>
+                            <div class="score" id="score-b">0</div>
+                        </div>
+                        <div class="period-selector">
+                            <span>当前<span id="period-name-b">节</span>:</span>
+                            <select id="period-select-b">
+                                <option value="1">第1<span class="period-text-b">节</span></option>
+                                <option value="2">第2<span class="period-text-b">节</span></option>
+                                <option value="3">第3<span class="period-text-b">节</span></option>
+                                <option value="4">第4<span class="period-text-b">节</span></option>
+                            </select>
+                        </div>
+                        <div class="foul-counter" id="foul-counter-b" style="display: none;">
+                            <span>全队犯规: <span id="fouls-b">0</span></span>
+                        </div>
+                        <div class="player-grid" id="team-b-players">
+                            <!-- 动态生成球员按钮 -->
+                        </div>
+                        <button class="btn-manage-players" onclick="platform.showPlayerModal('B')">管理球员</button>
+                    </div>
+                    <div class="events-section">
+                        <h4>B队事件</h4>
+                        <div class="event-groups" id="team-b-event-groups">
+                            <!-- 动态生成事件按钮 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 最近事件面板 -->
+        <div class="events-panel">
+            <h3>最近事件</h3>
+            <div id="recent-events" class="events-list"></div>
+        </div>
+    </div>
+
+    <!-- 球员管理模态框 -->
+    <div id="player-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="platform.closePlayerModal()">&times;</span>
+            <h2 id="modal-title">管理A队球员</h2>
+            <div class="player-form">
+                <input type="text" id="player-name" placeholder="球员姓名">
+                <input type="number" id="player-number" placeholder="球衣号码" min="0" max="99">
+                <button onclick="platform.addPlayer()">添加球员</button>
+            </div>
+            <div id="player-list" class="player-list"></div>
+        </div>
+    </div>
+
+    <!-- 事件确认模态框 -->
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEventModal()">&times;</span>
+            <h2>确认事件</h2>
+            <p id="event-confirm-text"></p>
+            <div class="modal-buttons">
+                <button onclick="confirmEvent()" class="btn-confirm">确认</button>
+                <button onclick="closeEventModal()" class="btn-cancel">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 统计图表模态框 -->
+    <div id="stats-modal" class="modal">
+        <div class="modal-content stats-modal-content">
+            <span class="close" onclick="platform.closeStatsModal()">&times;</span>
+            <h2>数据统计</h2>
+            <div id="stats-content" class="stats-content">
+                <!-- 动态生成统计图表 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=4"></script>
+</body>
+</html>
