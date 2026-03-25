@@ -1,0 +1,297 @@
+{
+  "version": "1.0.0",
+  "sports": {
+    "basketball": {
+      "id": "basketball",
+      "name": "篮球",
+      "nameEn": "Basketball",
+      "icon": "🏀",
+      "playersPerTeam": 5,
+      "maxPlayers": 15,
+      "periods": {
+        "count": 4,
+        "name": "节",
+        "duration": 12
+      },
+      "events": {
+        "score": {
+          "name": "得分",
+          "items": [
+            {"id": "score_1", "name": "罚球命中", "value": 1, "shortcut": "1"},
+            {"id": "score_2", "name": "两分命中", "value": 2, "shortcut": "2"},
+            {"id": "score_3", "name": "三分命中", "value": 3, "shortcut": "3"}
+          ]
+        },
+        "rebound": {
+          "name": "篮板",
+          "items": [
+            {"id": "reb_off", "name": "进攻篮板", "shortcut": "O"},
+            {"id": "reb_def", "name": "防守篮板", "shortcut": "D"}
+          ]
+        },
+        "assist": {
+          "name": "助攻",
+          "items": [
+            {"id": "assist", "name": "助攻", "shortcut": "A"}
+          ]
+        },
+        "defense": {
+          "name": "防守",
+          "items": [
+            {"id": "steal", "name": "抢断", "shortcut": "S"},
+            {"id": "block", "name": "盖帽", "shortcut": "B"}
+          ]
+        },
+        "turnover": {
+          "name": "失误",
+          "items": [
+            {"id": "turnover", "name": "失误", "shortcut": "T"}
+          ]
+        },
+        "foul": {
+          "name": "犯规",
+          "items": [
+            {"id": "foul", "name": "犯规", "shortcut": "F"}
+          ]
+        }
+      },
+      "stats": {
+        "showScore": true,
+        "showFouls": true,
+        "foulLimit": 5
+      }
+    },
+    "football": {
+      "id": "football",
+      "name": "足球",
+      "nameEn": "Football",
+      "icon": "⚽",
+      "playersPerTeam": 11,
+      "maxPlayers": 23,
+      "periods": {
+        "count": 2,
+        "name": "半场",
+        "duration": 45
+      },
+      "events": {
+        "score": {
+          "name": "进球",
+          "items": [
+            {"id": "goal", "name": "进球", "value": 1, "shortcut": "G"},
+            {"id": "penalty_goal", "name": "点球命中", "value": 1, "shortcut": "P"},
+            {"id": "own_goal", "name": "乌龙球", "value": 1, "shortcut": "OG"}
+          ]
+        },
+        "assist": {
+          "name": "助攻",
+          "items": [
+            {"id": "assist", "name": "助攻", "shortcut": "A"}
+          ]
+        },
+        "shot": {
+          "name": "射门",
+          "items": [
+            {"id": "shot_on", "name": "射正", "shortcut": "SO"},
+            {"id": "shot_off", "name": "射偏", "shortcut": "SF"}
+          ]
+        },
+        "pass": {
+          "name": "传球",
+          "items": [
+            {"id": "pass_success", "name": "传球成功", "shortcut": "PS"},
+            {"id": "pass_fail", "name": "传球失败", "shortcut": "PF"}
+          ]
+        },
+        "defense": {
+          "name": "防守",
+          "items": [
+            {"id": "tackle", "name": "抢断", "shortcut": "T"},
+            {"id": "interception", "name": "拦截", "shortcut": "I"},
+            {"id": "clearance", "name": "解围", "shortcut": "C"}
+          ]
+        },
+        "card": {
+          "name": "红黄牌",
+          "items": [
+            {"id": "yellow_card", "name": "黄牌", "shortcut": "Y"},
+            {"id": "red_card", "name": "红牌", "shortcut": "R"}
+          ]
+        },
+        "foul": {
+          "name": "犯规",
+          "items": [
+            {"id": "foul", "name": "犯规", "shortcut": "F"}
+          ]
+        },
+        "setpiece": {
+          "name": "定位球",
+          "items": [
+            {"id": "corner", "name": "角球", "shortcut": "CR"},
+            {"id": "free_kick", "name": "任意球", "shortcut": "FK"},
+            {"id": "throw_in", "name": "界外球", "shortcut": "TI"}
+          ]
+        },
+        "substitution": {
+          "name": "换人",
+          "items": [
+            {"id": "sub_in", "name": "上场", "shortcut": "IN"},
+            {"id": "sub_out", "name": "下场", "shortcut": "OUT"}
+          ]
+        }
+      },
+      "stats": {
+        "showScore": true,
+        "showCards": true
+      }
+    },
+    "tabletennis": {
+      "id": "tabletennis",
+      "name": "乒乓球",
+      "nameEn": "Table Tennis",
+      "icon": "🏓",
+      "playersPerTeam": 1,
+      "maxPlayers": 3,
+      "periods": {
+        "count": 7,
+        "name": "局",
+        "duration": 0
+      },
+      "events": {
+        "score": {
+          "name": "得分",
+          "items": [
+            {"id": "point_won", "name": "得分", "value": 1, "shortcut": "W"},
+            {"id": "point_lost", "name": "失分", "value": 0, "shortcut": "L"}
+          ]
+        },
+        "serve": {
+          "name": "发球",
+          "items": [
+            {"id": "serve_ace", "name": "发球直接得分", "shortcut": "SA"},
+            {"id": "serve_fault", "name": "发球失误", "shortcut": "SF"}
+          ]
+        },
+        "attack": {
+          "name": "进攻",
+          "items": [
+            {"id": "forehand", "name": "正手攻球", "shortcut": "FH"},
+            {"id": "backhand", "name": "反手攻球", "shortcut": "BH"},
+            {"id": "smash", "name": "扣杀", "shortcut": "SM"}
+          ]
+        },
+        "technique": {
+          "name": "技术",
+          "items": [
+            {"id": "push", "name": "搓球", "shortcut": "PU"},
+            {"id": "loop", "name": "拉球", "shortcut": "LO"},
+            {"id": "chop", "name": "削球", "shortcut": "CH"},
+            {"id": "flick", "name": "挑打", "shortcut": "FL"}
+          ]
+        },
+        "error": {
+          "name": "失误",
+          "items": [
+            {"id": "unforced_error", "name": "非受迫性失误", "shortcut": "UE"},
+            {"id": "forced_error", "name": "受迫性失误", "shortcut": "FE"}
+          ]
+        },
+        "timeout": {
+          "name": "暂停",
+          "items": [
+            {"id": "timeout", "name": "暂停", "shortcut": "TO"},
+            {"id": "side_change", "name": "换边", "shortcut": "SC"}
+          ]
+        }
+      },
+      "stats": {
+        "showScore": true,
+        "showSets": true
+      }
+    },
+    "badminton": {
+      "id": "badminton",
+      "name": "羽毛球",
+      "nameEn": "Badminton",
+      "icon": "🏸",
+      "playersPerTeam": 1,
+      "maxPlayers": 2,
+      "periods": {
+        "count": 3,
+        "name": "局",
+        "duration": 0
+      },
+      "events": {
+        "score": {
+          "name": "得分",
+          "items": [
+            {"id": "point_won", "name": "得分", "value": 1, "shortcut": "W"},
+            {"id": "point_lost", "name": "失分", "value": 0, "shortcut": "L"}
+          ]
+        },
+        "serve": {
+          "name": "发球",
+          "items": [
+            {"id": "serve_short", "name": "发短球", "shortcut": "SS"},
+            {"id": "serve_long", "name": "发长球", "shortcut": "SL"},
+            {"id": "serve_fault", "name": "发球违例", "shortcut": "SF"}
+          ]
+        },
+        "clear": {
+          "name": "高远球",
+          "items": [
+            {"id": "clear_offensive", "name": "进攻高远球", "shortcut": "CO"},
+            {"id": "clear_defensive", "name": "防守高远球", "shortcut": "CD"}
+          ]
+        },
+        "drop": {
+          "name": "吊球",
+          "items": [
+            {"id": "drop_shot", "name": "吊球", "shortcut": "DS"},
+            {"id": "net_shot", "name": "网前球", "shortcut": "NS"}
+          ]
+        },
+        "smash": {
+          "name": "杀球",
+          "items": [
+            {"id": "smash", "name": "杀球", "shortcut": "SM"},
+            {"id": "jump_smash", "name": "跳杀", "shortcut": "JS"}
+          ]
+        },
+        "net": {
+          "name": "网前技术",
+          "items": [
+            {"id": "net_spin", "name": "搓球", "shortcut": "SP"},
+            {"id": "net_cross", "name": "勾对角", "shortcut": "CR"},
+            {"id": "net_rush", "name": "扑球", "shortcut": "RU"},
+            {"id": "net_lift", "name": "挑球", "shortcut": "LI"}
+          ]
+        },
+        "drive": {
+          "name": "平抽挡",
+          "items": [
+            {"id": "drive", "name": "平抽", "shortcut": "DR"},
+            {"id": "block", "name": "挡网", "shortcut": "BL"}
+          ]
+        },
+        "error": {
+          "name": "失误",
+          "items": [
+            {"id": "unforced_error", "name": "非受迫性失误", "shortcut": "UE"},
+            {"id": "forced_error", "name": "受迫性失误", "shortcut": "FE"}
+          ]
+        },
+        "break": {
+          "name": "间歇",
+          "items": [
+            {"id": "change_shuttle", "name": "换球", "shortcut": "CS"},
+            {"id": "side_change", "name": "换边", "shortcut": "SC"}
+          ]
+        }
+      },
+      "stats": {
+        "showScore": true,
+        "showSets": true
+      }
+    }
+  }
+}
